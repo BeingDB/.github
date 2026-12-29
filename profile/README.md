@@ -11,36 +11,32 @@ question -> local model (WebLLM) -> BeingDB query -> BeingDB (WASM) validates an
 Your facts live in Git, versioned and reviewable like code:
 
 ```prolog
-written_by(emma, jane_austen).
-published_in(emma, @1815).
+created_by(tape_tape, kevin_atherton).
+year_created(tape_tape, @1975).
 ```
 
 ```
-find Book, Year
+find Work, Year
 where
-  written_by(Book, jane_austen)
-  published_in(Book, Year)
+  created_by(Work, kevin_atherton)
+  year_created(Work, Year)
 ```
 
-The same engine also runs as a server, and through MCP for AI assistants.
-
-**▶ [Make your own chatbot](https://github.com/beingdb/beingdb-chatbot-template)**: click *Use this template*, add your facts, and GitHub Pages publishes it. · **[Try the demo](https://beingdb.github.io/beingdb-chatbot-template/)** (needs a WebGPU browser such as current Chrome or Edge) · **[Learn the query language](https://beingdb.github.io/beingdb-wasm/tutorial/)**
+**▶ [Make your own chatbot](https://github.com/beingdb/beingdb-chatbot#make-your-own-chatbot)**: add your facts to a new GitHub repository, and GitHub Pages publishes it. · **[Try the demo](https://beingdb.github.io/beingdb-rewind-interviews/)** (needs a WebGPU browser such as current Chrome or Edge) · **[Learn the query language](https://beingdb.github.io/beingdb-wasm/tutorial/)**
 
 ## Projects
 
 **Start here**
 
-- **[beingdb-chatbot-template](https://github.com/beingdb/beingdb-chatbot-template)** — make an in-browser chatbot over your own facts, published on GitHub Pages
+- **[beingdb-chatbot](https://github.com/beingdb/beingdb-chatbot)** — make an in-browser chatbot over your own facts, published on GitHub Pages; includes a benchmark of how well local models write BeingDB queries
 
 **Core**
 
-- **[beingdb](https://github.com/beingdb/beingdb)** — core database and query engine
-- **[beingdb-wasm](https://github.com/beingdb/beingdb-wasm)** — BeingDB running entirely in the browser
-- **[beingdb-mcp](https://github.com/beingdb/beingdb-mcp)** — MCP interface for AI assistants and tools
+- **[beingdb](https://github.com/beingdb/beingdb)** — core database and query engine, with a command line for working on facts
+- **[beingdb-wasm](https://github.com/beingdb/beingdb-wasm)** — BeingDB running entirely in the browser, with a JavaScript API
 
 **Research example: the REWIND artists' interviews**
 
 A larger, real dataset: facts about British and international video artists, extracted from the [REWIND](https://rewind.ac.uk/) interview archive.
 
-- **[beingdb-rewind-interviews](https://github.com/beingdb/beingdb-rewind-interviews)** — the facts and how they were extracted ([query them in the browser](https://beingdb.github.io/beingdb-rewind-interviews/))
-- **[beingdb-webllm](https://github.com/beingdb/beingdb-webllm)** — the chatbot over those facts ([try it](https://beingdb.github.io/beingdb-webllm/)), with benchmarks of how well local models write BeingDB queries
+- **[beingdb-rewind-interviews](https://github.com/beingdb/beingdb-rewind-interviews)** — the facts and how they were extracted ([ask the chatbot](https://beingdb.github.io/beingdb-rewind-interviews/), or [query them yourself](https://beingdb.github.io/beingdb-rewind-interviews/explorer/))
